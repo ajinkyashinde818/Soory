@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 76">
+  <defs>
+    <radialGradient id="pink" cx=".37" cy=".2" r=".85">
+      <stop stop-color="#ffb5b0"/>
+      <stop offset=".55" stop-color="#f38284"/>
+      <stop offset="1" stop-color="#d84960"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence baseFrequency=".64" numOctaves="3" stitchTiles="stitch" result="texture" />
+      <feColorMatrix in="texture" type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend mode="soft-light" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g transform="rotate(10 40 38)" filter="url(#grain)">
+    <path d="M40 70C29 60 3 43 5 24C6 5 27-1 39 21C52-3 78 5 74 28C71 47 49 63 40 70Z" fill="url(#pink)" stroke="#d85663" stroke-opacity=".7" stroke-width="1.2"/>
+    <path d="M11 25Q12 15 21 14" stroke="#ffe4cc" stroke-width="3" fill="none" stroke-linecap="round" opacity=".78"/>
+  </g>
+</svg>

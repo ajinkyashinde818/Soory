@@ -1,0 +1,98 @@
+/* The paper lifts through the opening after the flap clears its edge. */
+.envelope.sealed .envelope-body { animation: hover-letter 6.5s ease-in-out infinite; }
+.envelope.opening .envelope-body { animation: unwrap 1.45s ease-in-out both; }
+.opening .flap { animation: lift-flap .72s ease-in-out both; }
+.opening .insert { animation: draw-note .7s .48s ease-out both; }
+.closing .flap { animation: lift-flap 1s 2.45s ease-in-out reverse both; }
+.closing .insert { animation: draw-note 1s 1.6s ease-in-out reverse both; }
+.rose-heart, .small-heart { animation: beat 3.2s ease-in-out infinite; }
+.heart-farewell { animation: farewell 2.4s 1.4s ease-in both; }
+.glint {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: .8;
+  background: linear-gradient(135deg,#ffdb85,#c38a28);
+  clip-path: polygon(50% 0,61% 37%,100% 50%,61% 60%,50% 100%,39% 60%,0 50%,39% 38%);
+  animation: gleam 4s ease-in-out infinite;
+}
+.glint:nth-child(1) { left: -8%; top: 30%; }
+.glint:nth-child(2) { left: -12%; top: 47%; width: 3%; animation-delay: -1s; }
+.glint:nth-child(3) { right: -6%; top: 63%; width: 5%; animation-delay: -2s; }
+.glint:nth-child(4) { right: 4%; top: -6%; width: 4%; animation-delay: -3s; }
+.floating-hearts svg, .pollen, .petals span { position: absolute; }
+.floating-hearts svg { color: #e99096; opacity: .5; animation: drift 13s ease-in-out infinite alternate; }
+.pollen {
+  width: 4px;
+  height: 4px;
+  background: #dbaf59;
+  border-radius: 50%;
+  box-shadow: 0 0 6px 2px #ffdb8b85;
+  animation: gleam 4.8s infinite;
+}
+.petals span {
+  top: -30px;
+  aspect-ratio: 1.55;
+  border-radius: 90% 12% 80% 15% / 68% 25% 76% 28%;
+  background: radial-gradient(ellipse at 75% 20%, #f19099, #f9c0bf 57%, #f5d0cb);
+  animation: fall linear infinite;
+}
+.petals span:nth-child(3n) { filter: blur(1.3px); }
+.petals span:nth-child(2n) { animation-name: fall-back; }
+@keyframes fall {
+  0% { transform: translate3d(0,0,0); opacity: 0; }
+  15%, 82% { opacity: .72; }
+  45% { transform: translate3d(4vw,48vh,0) rotate(145deg) rotateX(45deg); }
+  100% { transform: translate3d(-3vw,108vh,0) rotate(295deg) rotateX(180deg); opacity: 0; }
+}
+@keyframes fall-back {
+  0% { transform: translate3d(0,0,0); opacity: 0; }
+  20%, 80% { opacity: .65; }
+  65% { transform: translate3d(-6vw,67vh,0) rotate(-140deg) rotateY(150deg); }
+  100% { transform: translate3d(2vw,108vh,0) rotate(-265deg) rotateY(225deg); opacity: 0; }
+}
+@keyframes hover-letter { 50% { transform: translateY(-9px) rotate(1.8deg); } }
+@keyframes unwrap { 35%,100% { transform: rotate(7deg) translateY(12%) scale(.94); } }
+@keyframes lift-flap {
+  0% { transform: perspective(600px) rotateX(0); z-index: 2; }
+  49% { z-index: 2; }
+  50% { z-index: 0; clip-path: polygon(10% 15%,88% 15%,49% 49%); }
+  100% { transform: perspective(600px) rotateX(180deg); z-index: 0; filter: brightness(.93); clip-path: polygon(10% 15%,88% 15%,49% 49%); }
+}
+@keyframes draw-note {
+  0% { transform: translateY(98%); }
+  100% { transform: translateY(0); }
+}
+@keyframes beat { 0%, 48%, 100% { transform: scale(1); } 18% { transform: scale(1.08); } 33% { transform: scale(1.04); } }
+@keyframes farewell { 0% { opacity: .95; } 100% { opacity: 0; transform: translateY(-26px); } }
+@keyframes gleam { 50% { opacity: .33; transform: scale(.68); } }
+@keyframes drift { from { transform: rotate(-17deg); } to { transform: translate(16px,-48px) rotate(20deg); opacity: .22; } }
+@keyframes unfold { from { opacity: 0; transform: perspective(950px) rotateY(-62deg); } }
+@keyframes appear { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+@keyframes float-gift {
+  0%, 10%, 90%, 100% { translate: 0 0; }
+  40%, 60% { translate: 0 -5px; }
+}
+@keyframes write-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
+@keyframes light-up { 0% { opacity: 1; } 100% { opacity: 0; } }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse, #087f5b, #043b2f);
+  z-index: 25;
+  opacity: 0;
+  pointer-events: none;
+  animation: light-up .8s ease-out;
+}
+#journal.still *, #journal.still *::before, #journal.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+#journal.still .petals, #journal.still .paper-leaves { display: none; }
+#journal.still :is(button, .open-letter svg, .note, .page-turns a, .chapter-dots span):hover { transform: none; }
+#journal.still .gallery .photo-stack, #journal.still .gift-caption svg { transform: none; }
+html:has(.still) { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

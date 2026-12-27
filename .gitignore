@@ -1,0 +1,7 @@
+node_modules/
+dist/
+for-aarya.zip
+.work/
+test-results/
+*.local
+*.log
